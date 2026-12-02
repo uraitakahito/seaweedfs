@@ -7,6 +7,11 @@ updates:
     directory: /docs-site
     schedule:
       interval: weekly
+    # 版が枯れてから PR 化する（supply-chain 対策。ほかの repo の npm の entry と形を揃える）。
+    # docs-site/.npmrc の min-release-age（3 日）も Dependabot が読むので、効き目は同じ。security 更新には適用されない。
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     # docs の依存は配るものではないので、1 本の PR にまとめる。
     open-pull-requests-limit: 1
     groups:
