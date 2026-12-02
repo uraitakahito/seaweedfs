@@ -1,0 +1,27 @@
+// roster（uraitakahito/roster）の担当が push するときの設定。書いていない欄は既定のまま。
+{
+  // roster push が、push の前に流す確かめ（書き方は roster の docs-site の設定のページの「push の前の確かめ」）。
+  // CI（ci.yml・site.yml）の中で、通信に依らず手元で流せる物。
+  // 入れない物: audit（通信に依る）・docs（tag の公開）・scripts/verify.sh（Apple Container で store を立てる。版を上げる時に手で回す）。
+  // 要る用意（worktree を作ったら、roster push の前に）: npm ci --prefix docs-site（root に package.json は無い）。無いと、コードに依らず確かめが落ちる。
+  "push": {
+    "checks": [
+      {
+        "name": "doc-refs",
+        "run": ["sh", "scripts/check-doc-refs.sh"],
+      },
+      {
+        "name": "store-name",
+        "run": ["sh", "scripts/check-store-name.sh", "crawler-storage"],
+      },
+      {
+        "name": "shell-syntax",
+        "run": ["sh", "scripts/check-shell-syntax.sh"],
+      },
+      {
+        "name": "site",
+        "run": ["npm", "--prefix", "docs-site", "run", "build"],
+      },
+    ],
+  },
+}
