@@ -7,6 +7,10 @@ updates:
     directory: /docs-site
     schedule:
       interval: weekly
+    # 版が枯れてから PR 化する（supply-chain 対策。docs-site/.npmrc の min-release-age と同じ 3 日）。
+    # security 更新には適用されない。
+    cooldown:
+      default-days: 3
     # docs の依存は配るものではないので、1 本の PR にまとめる。
     open-pull-requests-limit: 1
     groups:
