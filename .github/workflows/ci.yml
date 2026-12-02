@@ -25,7 +25,4 @@ jobs:
       - name: store の名前は共有のものだけ
         run: sh scripts/check-store-name.sh crawler-storage
       - name: shell の構文
-        run: |
-          for f in scripts/*.sh etc/*.sh; do
-            sh -n "$f"
-          done
+        run: sh scripts/check-shell-syntax.sh
