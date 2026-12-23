@@ -3,7 +3,7 @@ title: 版を上げる
 description: 版の正は compose の 1 行。上げる前に verify.sh を回し、4.27 未満には戻さない。
 ---
 
-版の正は `docker-compose.yml` の image の 1 行だけ。この頁の見本がそこからずれたら CI が落とす
+版の正は `docker-compose.yml` の image の 1 行だけ。このページの見本がそこからずれたら CI が落とす
 （`scripts/check-doc-refs.sh` が `scripts/check-pin.sh` を呼ぶ）。
 
 ```yaml
@@ -12,7 +12,7 @@ description: 版の正は compose の 1 行。上げる前に verify.sh を回�
 
 ## 手順
 
-1. `docker-compose.yml` とこの頁の見本の版を書き換える
+1. `docker-compose.yml` とこのページの見本の版を書き換える
 2. **`scripts/verify.sh` を回す。** 消費者が頼っている挙動を、`etc/` の entrypoint をそのまま
    使う使い捨てのコンテナで 1 つずつ確かめる —— 資格情報での読み書き、匿名 Read の輪郭、
    誤った秘密鍵、署名付き URL、鍵の長さの上限（255 バイト）、bucket の分離、枠の本数、空にして
