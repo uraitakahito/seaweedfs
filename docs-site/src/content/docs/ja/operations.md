@@ -30,7 +30,7 @@ sh scripts/wipe.sh <bucket>
 
 **store は 1 つだけ**で、消費者が自分の store を立てることはもう無い。使い捨ての store は
 `scripts/verify.sh` が版を確かめる間だけ立てるもので、宛先は `http://127.0.0.1:18333` ——
-そちらを見るときは、この頁のコマンドの宛先をそれに読み替える。
+そちらを見るときは、このページのコマンドの宛先をそれに読み替える。
 
 ```sh
 export AWS_ACCESS_KEY_ID=browserhive
