@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry-1.outputs.page_url || steps.deployment-retry-2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -60,5 +60,37 @@ jobs:
         with:
           path: docs-site/dist
 
+      # deploy-pages は、GitHub の側の 2 つの落ち方で、その場で諦める（web-fixtures で
+      # 見た。CAPTURE-605）:
+      #   - 「No artifacts named "github-pages" were found」: artifact を 1 度だけ引き、
+      #     上げた直後だと一覧にまだ出ていないことがある (actions/deploy-pages#451)
+      #   - 「Deployment failed, try again later.」: 作った配置を Pages が失敗と返す (#418)
+      # だから同じ job の中で、待ってから 2 度まで配置し直し、その時は回に warning を出す。
+      # job の re-run は使わない: 同じ回に 2 つ目の github-pages を上げ、引きが 2 つ見つけて
+      # 落ちる。#455 が出ても引きを取り直すだけで、落ちた配置は取り直さないので、これは残す。
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: 配置し直す前に待つ
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::deploy-pages が落ちたので、10 秒おいてやり直す"
+          sleep 10
+
+      - id: deployment-retry-1
+        name: もう 1 度配置する
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: 最後の配置の前に待つ
+        if: steps.deployment-retry-1.outcome == 'failure'
+        run: |
+          echo "::warning::deploy-pages がまた落ちたので、30 秒おいて最後にもう 1 度やり直す"
+          sleep 30
+
+      - id: deployment-retry-2
+        name: 最後にもう 1 度配置する
+        if: steps.deployment-retry-1.outcome == 'failure'
         uses: actions/deploy-pages@v5
