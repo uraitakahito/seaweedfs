@@ -1,13 +1,13 @@
 #!/bin/sh
-# この版の SeaweedFS が、Web Capture の各 repo が頼っている約束を守るかを実物に訊く。
+# このバージョンの SeaweedFS が、Web Capture の各 repo が頼っている約束を守るかを実物に訊く。
 #
-# 版を上げるときに回す。compose の版を書き換えただけでは、何が変わったかは分からない ——
+# バージョンを上げるときに回す。compose のバージョンを書き換えただけでは、何が変わったかは分からない ——
 # 4.23 → 4.46 のリリースノートには S3 の認証と匿名アクセスの変更が 20 近く並び、読むだけ
 # では私たちの設定に効くかが決まらなかった。だから etc/ の entrypoint をそのまま使う
 # 使い捨てのコンテナを立て、頼っている挙動を 1 つずつ確かめる。
 #
-#   scripts/verify.sh          # docker-compose.yml が固定している版
-#   scripts/verify.sh 4.23     # 版を指定する (4.23 では「空にして再起動」の行だけが赤になる)
+#   scripts/verify.sh          # docker-compose.yml が固定しているバージョン
+#   scripts/verify.sh 4.23     # バージョンを指定する (4.23 では「空にして再起動」の行だけが赤になる)
 #
 # 要るもの: container (Apple Container)、aws (AWS CLI v2)、curl。
 # S3 は 127.0.0.1 の VERIFY_PORT (既定 18333)、master は VERIFY_MASTER_PORT (既定 19333) に

@@ -26,7 +26,7 @@ name: crawler-storage
 
 services:
   seaweedfs:
-    # 版を上げるときは scripts/verify.sh を回してから (頼っている挙動を実物で確かめる)。
+    # バージョンを上げるときは scripts/verify.sh を回してから (頼っている挙動を実物で確かめる)。
     # 4.27 未満に戻さないこと: 空にしたバケットが再起動で書けなくなる (上流 #9563)。
     image: docker.io/chrislusf/seaweedfs:4.46
     # entrypoint が bucket 作成も兼ねる (背後でリトライし続ける) —— 順番を面倒みる

@@ -26,7 +26,7 @@ identity の JSON をその場で組み立てる —— fork する理由が無�
 書き込みが `500 InternalError` で止まる。
 
 - **広げ方:** `sh scripts/stack.sh up` でコンテナを作り直す。named volume の中身は残る
-- **戻り方:** 古い版の entrypoint から `up` すると、黙って枠 8 に戻る。消費者は submodule を上げてから打つ
+- **戻り方:** 古いバージョンの entrypoint から `up` すると、黙って枠 8 に戻る。消費者は submodule を上げてから打つ
 - **見方:** `curl -s http://127.0.0.1:9333/dir/status` の `Topology.Max`・`Free`・`Layouts[].writables`
 - **確かめ:** `scripts/verify.sh` が、枠の本数と、初めて PUT したときに増える本数を見る
 

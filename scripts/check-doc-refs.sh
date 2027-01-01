@@ -10,7 +10,7 @@
 #
 #   1. en と ja が 1 対 1 で在るか (片方だけ足した・消した、を落とす)
 #   2. 本文が名指しする repo の中のパスが実在するか
-#   3. image の版の見本が docker-compose.yml と同じか (scripts/check-pin.sh)
+#   3. image のバージョンの見本が docker-compose.yml と同じか (scripts/check-pin.sh)
 #
 # 1 を「見出しの一致」まで広げない。同じ見出しを強制すると日本語が悪くなる ——
 # 対で在り続けることだけを機械が持ち、中身の歩調は人が合わせる。
@@ -47,12 +47,12 @@ for ref in $refs; do
   [ -e "$root/$ref" ] || note "docs が指す $ref が無い"
 done
 
-# ── 3. 版の見本。README ではなく **upgrading のページ**を見る (README は入口だけに畳んだ)。
+# ── 3. バージョンの見本。README ではなく **upgrading のページ**を見る (README は入口だけに畳んだ)。
 for page in "$docs/upgrading.md" "$docs/ja/upgrading.md"; do
   if [ -f "$page" ]; then
-    sh "$root/scripts/check-pin.sh" "$page" >/dev/null || note "$page の版の見本が docker-compose.yml とずれている"
+    sh "$root/scripts/check-pin.sh" "$page" >/dev/null || note "$page のバージョンの見本が docker-compose.yml とずれている"
   else
-    note "$page が無い (版の見本を置く場所)"
+    note "$page が無い (バージョンの見本を置く場所)"
   fi
 done
 
@@ -62,4 +62,4 @@ if [ "$problems" -gt 0 ]; then
   exit 1
 fi
 
-echo "✓ docs の参照は en/ja の対・repo のパス・版の見本とも揃っている"
+echo "✓ docs の参照は en/ja の対・repo のパス・バージョンの見本とも揃っている"

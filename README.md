@@ -6,7 +6,7 @@
 
 ## ドキュメント
 
-立て方・設定・運用（消す・見る・リセット）・版の上げ方・消費者の一覧は、すべてドキュメントに:
+立て方・設定・運用（消す・見る・リセット）・バージョンの上げ方・消費者の一覧は、すべてドキュメントに:
 
 - **日本語** — <https://uraitakahito.github.io/seaweedfs/ja/>
 - **English** — <https://uraitakahito.github.io/seaweedfs/>
@@ -24,9 +24,9 @@ sh scripts/stack.sh up
 
 | | |
 |---|---|
-| `docker-compose.yml` | **版の正。** image の 1 行が、すべての消費者の基準 |
+| `docker-compose.yml` | **バージョンの正。** image の 1 行が、すべての消費者の基準 |
 | `etc/` | entrypoint（identity を env から組み立てる・枠を固定する）と bucket の初期化 |
-| `scripts/` | `stack.sh`（起こす script）・`wipe.sh`・`verify.sh`（版を上げる前に回す）・`check-*.sh` |
+| `scripts/` | `stack.sh`（起こす script）・`wipe.sh`・`verify.sh`（バージョンを上げる前に回す）・`check-*.sh` |
 | `docs-site/` | 上のドキュメントの原稿（Astro + Starlight） |
 
 ## 消費者
