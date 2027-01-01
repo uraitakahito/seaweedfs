@@ -8,7 +8,7 @@
 #
 #   sh seaweedfs/scripts/check-pin.sh docker-compose.yml
 #
-# 比べるのは image の行だけ。2 つの版を書いた写しは、1 つに揃うまで落ちる。
+# 比べるのは image の行だけ。2 つのバージョンを書いた写しは、1 つに揃うまで落ちる。
 set -eu
 
 here="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
@@ -29,7 +29,7 @@ if [ -z "$want" ]; then
 fi
 if [ "$got" != "$want" ]; then
   echo "SeaweedFS の image が原本とずれている: $1 は ${got:-（見つからない）}、原本は $want" >&2
-  echo "原本の版を使うこと (版を上げるときは原本の scripts/verify.sh を回してから)。" >&2
+  echo "原本のバージョンを使うこと (バージョンを上げるときは原本の scripts/verify.sh を回してから)。" >&2
   exit 1
 fi
 echo "seaweedfs pin: $want"

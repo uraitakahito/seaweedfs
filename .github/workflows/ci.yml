@@ -1,7 +1,7 @@
 name: ci
 
-# 版の正は docker-compose.yml の image の 1 行。README の見本がそこからずれたら落とす。
-# verify.sh は Apple Container を要るのでここでは走らせない (版を上げるときに手で回す)。
+# バージョンの正は docker-compose.yml の image の 1 行。README の見本がそこからずれたら落とす。
+# verify.sh は Apple Container を要るのでここでは走らせない (バージョンを上げるときに手で回す)。
 on:
   push:
     branches: [main]
@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # 版の見本は README ではなく docs-site の upgrading のページに在る
+      # バージョンの見本は README ではなく docs-site の upgrading のページに在る
       # (README は入口だけに畳んだ)。en/ja の対と、docs が名指しする repo の
       # パスの実在も、ここでまとめて見る。
-      - name: docs の参照（en/ja の対・パス・版の見本）
+      - name: docs の参照（en/ja の対・パス・バージョンの見本）
         run: sh scripts/check-doc-refs.sh
       # 消費者に配っている検査を、この repo 自身にも当てる。ここの docs は endpoint の
       # 見本を書くので、repo ごとの store の名前がいちばん戻りやすい。

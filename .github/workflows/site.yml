@@ -4,7 +4,7 @@ name: site
 #
 # `astro build` だけでは守りにならない —— `.md` のページは中で何が落ちても Starlight の
 # docs loader が握り潰して exit 0 になる。だから build の前に scripts/check-doc-refs.sh
-# (en/ja の対・repo のパス・版の見本) を必ず通す。
+# (en/ja の対・repo のパス・バージョンの見本) を必ず通す。
 #
 # fork の PR でも安全に走らせられるように、ここには deploy を置かない
 # (permissions は contents: read だけ)。公開は docs.yml が main でだけ行う。
@@ -49,9 +49,9 @@ jobs:
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
 
-      # docs-site/package-lock.json に、公開から 72 時間に満たない版が無いか（CAPTURE-519）。npm ci は lock の版を照らさないので、入れる前に見る。
+      # docs-site/package-lock.json に、公開から 72 時間に満たないバージョンが無いか（CAPTURE-519）。npm ci は lock のバージョンを照らさないので、入れる前に見る。
       # 中身は capture-scripts の .github/actions/npm-lock-age（node の組み込みだけ・registry に届かなければ落ちる）。
-      - name: npm の lock に 72 時間未満の版が無いか
+      - name: npm の lock に 72 時間未満のバージョンが無いか
         uses: uraitakahito/capture-scripts/.github/actions/npm-lock-age@8ef6abd0257aba304a3fc007cb6806fc83c05a10 # main
         with:
           lockfiles: docs-site/package-lock.json

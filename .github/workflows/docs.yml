@@ -5,7 +5,7 @@ name: docs
 #   /seaweedfs/      → English
 #   /seaweedfs/ja/   → 日本語
 #
-# **リリースのタグ (v*) を push したときだけ走らせる。** 公開する docs は、出した版の docs にする。
+# **リリースのタグ (v*) を push したときだけ走らせる。** 公開する docs は、出したバージョンの docs にする。
 # main への push では走らせない —— main には、まだ出していない変更も入る。
 # fork のブランチは、ここでは build しない (その fork が、公開される中身を選べてしまう)。
 # PR の検査は site.yml (deploy を持たない) が見る。
